@@ -23,20 +23,24 @@ public class SecurityConfig {
 		.cors(cors -> cors.configurationSource(corsConfigurationSource))
 		.csrf(csrf -> csrf.disable())
 		.authorizeHttpRequests(auth -> auth
-				.requestMatchers(
-						"/api/v1/health",
-						"/api/v1/health/**",
-						"/actuator/health",
-						"/actuator/health/**",
-						"/api/v1/categories/",
-						"/api/v1/categories/**",
-						"/api/v1/products/",
-						"/api/v1/products/**",
-						"/api/v1/suppliers/",
-						"/api/v1/suppliers/**"
-				).permitAll()
-				.anyRequest()
-				.authenticated()
+				
+.requestMatchers(
+        "/api/v1/health",
+        "/api/v1/health/**",
+        "/actuator/health",
+        "/actuator/health/**",
+
+        "/api/v1/categories",
+        "/api/v1/categories/**",
+
+        "/api/v1/products",
+        "/api/v1/products/**",
+
+        "/api/v1/suppliers",
+        "/api/v1/suppliers/**"
+).permitAll()
+.anyRequest().authenticated()
+
 		)
 		.formLogin(form -> form.disable())
 		.httpBasic(basic -> basic.disable());
