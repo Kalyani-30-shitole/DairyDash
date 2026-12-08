@@ -1,7 +1,5 @@
 package com.dairydash.config;
 
-import java.net.http.HttpRequest;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -31,6 +29,7 @@ public class SecurityConfig {
         "/actuator/health/**",
 
         "/api/v1/categories",
+		"/api/v1/categories/",
         "/api/v1/categories/**",
 
         "/api/v1/products",
